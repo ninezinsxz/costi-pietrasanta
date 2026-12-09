@@ -1,0 +1,23 @@
+{
+  "name": "Costì — Pietrasanta",
+  "short_name": "Costì",
+  "description": "Orari di stasera, prenotazione su WhatsApp, la cucina e come arrivare.",
+  "id": "./app/",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3ebe0",
+  "theme_color": "#f3ebe0",
+  "lang": "it",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "assets/img/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/img/icona.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Prenota", "url": "./app/#prenota" },
+    { "name": "Dove siamo", "url": "./app/#dove" }
+  ]
+}

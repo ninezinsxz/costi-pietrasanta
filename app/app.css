@@ -1,0 +1,62 @@
+/* App Costì — eredita token e componenti dal sito (site.css) */
+.app { --tab-h: 4.5rem; min-height: 100svh; background: var(--intonaco); }
+
+/* barra fissa in alto (stile della casa) */
+.app-barra {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: env(safe-area-inset-top, 0) 1rem 0; min-height: calc(3.75rem + env(safe-area-inset-top, 0));
+  background: color-mix(in oklab, var(--intonaco) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid color-mix(in oklab, var(--inchiostro) 9%, transparent);
+}
+.app-barra .marchio { margin: 0; font-size: 1.7rem; }
+@media (prefers-reduced-transparency: reduce) { .app-barra, .app-tab { background: var(--intonaco); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+.app-schermi { padding: calc(3.75rem + env(safe-area-inset-top, 0) + 1.25rem) 1rem calc(var(--tab-h) + env(safe-area-inset-bottom, 0) + 1.5rem); max-width: 34rem; margin: 0 auto; }
+.schermo { animation: entra .45s var(--ease) both; }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .schermo { animation: none; } }
+
+/* scheda stato — la "parete" pastello */
+.scheda-stato {
+  border-radius: 999px 999px 24px 24px; padding: 4.5rem 1.5rem 1.8rem; margin-bottom: 1.2rem; text-align: left;
+  background: radial-gradient(circle at 78% 24%, color-mix(in oklab, var(--sole) 80%, transparent) 0 11%, transparent 12%), var(--rosa);
+}
+.scheda-stato[data-aperto="true"] { background: radial-gradient(circle at 78% 24%, color-mix(in oklab, var(--sole) 90%, transparent) 0 13%, transparent 14%), var(--salvia); }
+.stato-grande { font: 400 clamp(2rem, 9vw, 2.7rem)/1.02 var(--f-display); font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -.02em; margin: 0; }
+.scheda-stato .occhiello { color: var(--inchiostro); opacity: .8; }
+
+.azioni-rapide { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0 1.6rem; }
+.azioni-rapide > :first-child { grid-column: 1 / -1; padding-block: 1.05rem; font-size: 1rem; }
+
+.settimana { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; text-align: center; }
+.settimana li { border-radius: 14px; padding: .6rem 0; font-size: .78rem; background: #fbf7f1; border: 1px solid color-mix(in oklab, var(--inchiostro) 9%, transparent); }
+.settimana b { display: block; font: 600 .78rem var(--f-testo); letter-spacing: .04em; text-transform: uppercase; }
+.settimana .chiuso { color: var(--inchiostro-2); background: transparent; border-style: dashed; }
+.settimana [aria-current] { background: var(--inchiostro); color: var(--intonaco); }
+.app-nota { margin-top: 1.2rem; text-align: center; max-width: none; }
+
+.titolo-schermo { font-size: clamp(2rem, 8vw, 2.6rem); margin: .5rem 0 1rem; }
+.carta--app { grid-template-columns: 1fr !important; margin-bottom: 1rem; }
+.carta--app .carta-col { padding: 1.2rem 0 !important; border-left: 0 !important; }
+.carta--app .carta-col + .carta-col { border-top: 1px solid color-mix(in oklab, var(--inchiostro) 18%, transparent); }
+.app .prenota { padding: 1.4rem; border-radius: 24px; }
+.app .campi { grid-template-columns: 1fr 1fr; }
+.app .campi .campo:first-child { grid-column: 1 / -1; }
+
+/* barra delle schede in basso, vetro */
+.app-tab {
+  position: fixed; inset: auto .75rem calc(.75rem + env(safe-area-inset-bottom, 0)); z-index: 50;
+  display: grid; grid-template-columns: repeat(4, 1fr); max-width: 30rem; margin: 0 auto;
+  min-height: var(--tab-h); padding: .35rem; border-radius: 26px;
+  background: color-mix(in oklab, #fff 55%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid color-mix(in oklab, var(--inchiostro) 12%, transparent);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / .6), 0 14px 40px oklch(0.3 0.05 40 / .18);
+}
+.app-tab button { display: grid; place-items: center; gap: .15rem; min-height: 44px; border: 0; background: none; border-radius: 20px; font: 600 .72rem var(--f-testo); color: var(--inchiostro-2); cursor: pointer; transition: background .25s, color .25s; }
+.app-tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.app-tab [aria-current="page"] { background: var(--inchiostro); color: var(--intonaco); }
+.app-tab :focus-visible { outline-offset: -2px; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .app-tab { background: #fbf7f1; } }
