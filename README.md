@@ -16,6 +16,11 @@ come un locale fatto a mano da Marco e Alessandra.
 Stile della casa: bottoni *glass* e barra fissa in alto, con fallback per `prefers-reduced-transparency`,
 browser senza `backdrop-filter` e `prefers-reduced-motion`.
 
+## Movimento
+
+- Apertura con sipario (una volta per visita), foto della piazza in WebGL (`assets/js/luce.js`: aria che vibra, luce calda, onde al passaggio del mouse; senza WebGL resta la foto), lettere del titolo che cambiano peso vicino al mouse, scroll morbido (Lenis, MIT, in `assets/vendor/`), fondo che cambia colore a ogni capitolo, galleria orizzontale fissata, anteprima della foto passando sui piatti della carta.
+- **Modo suave**: se il sistema del visitatore chiede meno movimento (Windows con "Effetti di animazione" spenti, iOS/macOS "Riduci movimento"), il sito non sposta nulla: restano luce, colore e dissolvenze. Il bottone con l'onda nella barra in alto accende o spegne le animazioni complete e ricorda la scelta.
+
 ## Prenotazioni
 
 Non c'è un server: il modulo compone il messaggio e apre **WhatsApp** (come indicato sulla scheda Google del locale).

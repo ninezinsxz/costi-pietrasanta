@@ -28,13 +28,13 @@ export const COSTI = {
 };
 
 export const PIATTI = [
-  { gruppo: "terra", it: "Tordelli versiliesi", en: "Tordelli versiliesi", nota_it: "la pasta ripiena della Versilia", nota_en: "Versilia's own filled pasta" },
+  { gruppo: "terra", it: "Tordelli versiliesi", en: "Tordelli versiliesi", nota_it: "la pasta ripiena della Versilia", nota_en: "Versilia's own filled pasta", foto: "tordelli" },
   { gruppo: "terra", it: "Gnudi alla fiesolana", en: "Gnudi alla fiesolana", nota_it: "ricotta e spinaci, senza sfoglia", nota_en: "ricotta & spinach, no pasta coat" },
   { gruppo: "terra", it: "Rollè di cappone", en: "Rollè di cappone", nota_it: "", nota_en: "" },
-  { gruppo: "terra", it: "Insalata di trippa alla fiorentina", en: "Florentine tripe salad", nota_it: "un classico toscano", nota_en: "a Tuscan classic" },
-  { gruppo: "mare", it: "Zuppa di mare", en: "Zuppa di mare", nota_it: "", nota_en: "" },
+  { gruppo: "terra", it: "Insalata di trippa alla fiorentina", en: "Florentine tripe salad", nota_it: "un classico toscano", nota_en: "a Tuscan classic", foto: "trippa" },
+  { gruppo: "mare", it: "Zuppa di mare", en: "Zuppa di mare", nota_it: "", nota_en: "", foto: "zuppa" },
   { gruppo: "mare", it: "Cavati al granchio", en: "Cavati with crab", nota_it: "", nota_en: "" },
-  { gruppo: "fine", it: "Cantucci fatti in casa", en: "Homemade cantucci", nota_it: "", nota_en: "" },
+  { gruppo: "fine", it: "Cantucci fatti in casa", en: "Homemade cantucci", nota_it: "", nota_en: "", foto: "cantucci" },
 ];
 
 export const GIORNI = {
