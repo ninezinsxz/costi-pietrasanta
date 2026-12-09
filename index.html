@@ -6,7 +6,7 @@
   <title>Costì — Ristorante a Pietrasanta · carne & pesce</title>
   <meta name="description" content="Costì, ristorante di carne e pesce in una piazzetta tranquilla del centro di Pietrasanta. Tordelli versiliesi, zuppa di mare, vini toscani e francesi. Prenota su WhatsApp.">
   <meta name="theme-color" content="#1f1a17">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PiUtj0KEFUfqRP58/AXP74UYKb1AtWQUXloO0d3DK5E='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PiUtj0KEFUfqRP58/AXP74UYKb1AtWQUXloO0d3DK5E='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/icona.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/icona-192.png">
@@ -17,9 +17,6 @@
   <meta property="og:image" content="assets/img/og.png">
   <meta property="og:locale" content="it_IT">
   <link rel="preload" as="image" href="assets/foto/hero-1600.jpg" imagesrcset="assets/foto/hero-800.jpg 800w, assets/foto/hero-1600.jpg 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,50..100,0..1;1,9..144,300..600,100,0..1&family=Figtree:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>(function(d){d.classList.add("js");var m,v;try{m=localStorage.getItem("costi-moto");v=sessionStorage.getItem("costi-sipario")}catch(e){}if(m!=="pieno"&&m!=="suave")m=matchMedia("(prefers-reduced-motion: reduce)").matches?"suave":"pieno";d.dataset.moto=m;if(v)d.classList.add("sipario-visto")})(document.documentElement)</script>
   <script type="application/ld+json">
@@ -76,9 +73,9 @@
       <div class="hero-testo">
         <p class="stato" data-stato role="status"><span class="punto" aria-hidden="true"></span><span data-stato-testo>…</span></p>
         <h1 id="h-hero" class="hero-titolo" data-lettere>
-          <span class="riga"><span data-en="Meat & fish,">Carne & pesce,</span></span>
-          <span class="riga riga--corsivo"><span data-en="thirty metres">a trenta metri</span></span>
-          <span class="riga"><span data-en="off the main street.">dal corso.</span></span>
+          <span class="riga"><span data-en="Meat & fish," data-it="Carne & pesce," data-spezzato="it"><span class="sr">Carne & pesce,</span><span aria-hidden="true"><span class="parola"><span class="lettera" data-i="0">C</span><span class="lettera" data-i="1">a</span><span class="lettera" data-i="2">r</span><span class="lettera" data-i="3">n</span><span class="lettera" data-i="4">e</span></span> <span class="parola"><span class="lettera" data-i="5">&</span></span> <span class="parola"><span class="lettera" data-i="6">p</span><span class="lettera" data-i="7">e</span><span class="lettera" data-i="8">s</span><span class="lettera" data-i="9">c</span><span class="lettera" data-i="10">e</span><span class="lettera" data-i="11">,</span></span></span></span></span>
+          <span class="riga riga--corsivo"><span data-en="thirty metres" data-it="a trenta metri" data-spezzato="it"><span class="sr">a trenta metri</span><span aria-hidden="true"><span class="parola"><span class="lettera" data-i="12">a</span></span> <span class="parola"><span class="lettera" data-i="13">t</span><span class="lettera" data-i="14">r</span><span class="lettera" data-i="15">e</span><span class="lettera" data-i="16">n</span><span class="lettera" data-i="17">t</span><span class="lettera" data-i="18">a</span></span> <span class="parola"><span class="lettera" data-i="19">m</span><span class="lettera" data-i="20">e</span><span class="lettera" data-i="21">t</span><span class="lettera" data-i="22">r</span><span class="lettera" data-i="23">i</span></span></span></span></span>
+          <span class="riga"><span data-en="off the main street." data-it="dal corso." data-spezzato="it"><span class="sr">dal corso.</span><span aria-hidden="true"><span class="parola"><span class="lettera" data-i="24">d</span><span class="lettera" data-i="25">a</span><span class="lettera" data-i="26">l</span></span> <span class="parola"><span class="lettera" data-i="27">c</span><span class="lettera" data-i="28">o</span><span class="lettera" data-i="29">r</span><span class="lettera" data-i="30">s</span><span class="lettera" data-i="31">o</span><span class="lettera" data-i="32">.</span></span></span></span></span>
         </h1>
         <div class="hero-piede">
           <p class="hero-sub" data-en="A quiet little piazza in the heart of Pietrasanta. Tuscan and Versilia cooking, in the evening.">Una piazzetta tranquilla nel cuore di Pietrasanta. Cucina toscana e versiliese, la sera.</p>

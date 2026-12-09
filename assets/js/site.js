@@ -41,13 +41,14 @@ let lettere = [];
 function spezzaTitolo() {
   let i = 0;
   for (const el of titolo.querySelectorAll(".riga > span")) {
+    if (el.dataset.spezzato === lang) { i += el.querySelectorAll(".lettera").length; continue; }
+    el.dataset.spezzato = lang;
     const testo = el.textContent;
     const vis = testo.split(" ").map((p) => `<span class="parola">${[...p].map((ch) => `<span class="lettera" data-i="${i++}">${ch}</span>`).join("")}</span>`).join(" ");
     el.innerHTML = `<span class="sr">${testo}</span><span aria-hidden="true">${vis}</span>`;
   }
   lettere = [...titolo.querySelectorAll(".lettera")];
-  lettere.forEach((l) => l.style.setProperty("--i", l.dataset.i));
-  titolo.dataset.pronte = "";
+  lettere.forEach((l, k) => { l.dataset.i = k; l.style.setProperty("--i", k); });
 }
 function spezzaParole(h) {
   let i = 0;
@@ -64,8 +65,11 @@ const bMoto = document.querySelector(".moto");
 function applicaLingua() {
   root.lang = lang;
   for (const el of document.querySelectorAll("[data-en]")) {
+    if (el.dataset.spezzato === lang) continue; // titolo già pronto in questa lingua
     if (!el.dataset.it) el.dataset.it = el.textContent;
-    el.textContent = lang === "en" ? el.dataset.en : el.dataset.it;
+    const t = lang === "en" ? el.dataset.en : el.dataset.it;
+    if (el.textContent !== t) el.textContent = t; // riscrivere testo identico lo farebbe ridisegnare
+    if (el.dataset.spezzato) el.dataset.spezzato = "";
   }
   const b = document.querySelector(".lingua");
   if (!b.dataset.itAria) b.dataset.itAria = b.getAttribute("aria-label");
@@ -196,24 +200,26 @@ function aggiornaTinta() {
 document.querySelectorAll(".disegna").forEach((p) => p.setAttribute("pathLength", "1"));
 const img = hero.querySelector("img");
 const sipario = document.querySelector(".sipario");
-const conSipario = !root.classList.contains("sipario-visto");
+// il sipario solo su schermi grandi col mouse, una volta per visita; sul telefono la piazza si vede subito
+const conSipario = !root.classList.contains("sipario-visto") && matchMedia("(min-width: 861px) and (pointer: fine)").matches;
 try { sessionStorage.setItem("costi-sipario", "1"); } catch {}
 const t0 = performance.now();
-let partito = false;
-function parti() {
-  if (partito) return; partito = true;
-  const attesa = conSipario ? Math.max(0, 1250 - (performance.now() - t0)) : 0;
+function apri() {
   setTimeout(() => {
     if (conSipario) sipario.classList.add("via");
-    accendi();
-    setTimeout(() => requestAnimationFrame(() => hero.classList.add("pronto")), conSipario ? 380 : 0);
-  }, attesa);
+    requestAnimationFrame(() => hero.classList.add("pronto"));
+  }, conSipario ? Math.max(0, 900 - (performance.now() - t0)) : 0);
 }
+// il WebGL parte dopo, quando il browser è libero: non ruba tempo al primo disegno
 function accendi() {
   if (!img.complete || !img.naturalWidth) return;
-  try { accendiLuce(hero, img, { scroll: () => (pieno() ? scrollHero : 0), moto: pieno, entrata: conSipario }); } catch {}
+  try { accendiLuce(hero, img, { scroll: () => (pieno() ? scrollHero : 0), moto: pieno, entrata: false }); } catch {}
 }
-if (img.complete) parti(); else { img.addEventListener("load", parti, { once: true }); img.addEventListener("error", parti, { once: true }); setTimeout(parti, 2200); }
+const quandoLibero = (fn) => ("requestIdleCallback" in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 600));
+// parte al primo gesto (mouse, tocco, scroll, tastiera): chi guarda soltanto non paga nulla al caricamento
+const gesti = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown"];
+const alPrimoGesto = () => { gesti.forEach((g) => removeEventListener(g, alPrimoGesto)); quandoLibero(accendi); };
+gesti.forEach((g) => addEventListener(g, alPrimoGesto, { passive: true }));
 
 /* ---- lettere del titolo che rispondono al mouse ---- */
 if (finePointer) {
@@ -312,12 +318,18 @@ bMoto.addEventListener("click", () => {
   applicaMoto();
 });
 
-/* ---- avvio ---- */
-impostaMenu(false);
-applicaLingua();
-applicaMoto();
-setInterval(aggiornaStato, 60_000);
-montaPrenotazione(document.getElementById("prenota"), () => lang);
+/* ---- avvio: lo stato subito, il resto dopo il primo disegno ---- */
+aggiornaStato();
+lista.hidden = mq.matches;
+function avvio() {
+  impostaMenu(false);
+  applicaLingua();
+  applicaMoto();
+  setInterval(aggiornaStato, 60_000);
+  montaPrenotazione(document.getElementById("prenota"), () => lang);
+  apri();
+}
+requestAnimationFrame(() => setTimeout(avvio, 0));
 
 /* ---- service worker ---- */
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js");

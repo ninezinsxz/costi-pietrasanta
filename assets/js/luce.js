@@ -37,8 +37,12 @@ export function accendiLuce(hero, img, { scroll: getScroll, moto: getMoto, entra
   const canvas = document.createElement("canvas");
   canvas.className = "hero-gl";
   canvas.setAttribute("aria-hidden", "true");
-  const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false, powerPreference: "low-power" });
+  const gl = canvas.getContext("webgl", { antialias: false, premultipliedAlpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
+  // senza GPU vera (rendering software: SwiftShader, llvmpipe…) l'effetto costerebbe troppo: resta la foto
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu)) return null;
 
   const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
   const vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
