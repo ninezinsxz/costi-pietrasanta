@@ -293,12 +293,16 @@ main { outline: none; }
 .casa-foto img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 10px; }
 .casa-foto .credito { color: var(--inchiostro-2); }
 .casa-arco {
-  position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 3 / 4; border-radius: 999px 999px 14px 14px;
-  background: radial-gradient(circle at 70% 22%, var(--sole) 0 13%, transparent 14%), linear-gradient(180deg, var(--rosa) 0 60%, var(--cielo) 60% 100%);
-  box-shadow: 0 30px 60px oklch(0.3 0.04 140 / .25), inset 0 0 0 8px oklch(1 0 0 / .35);
+  position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; isolation: isolate;
+  border-radius: 999px 999px 14px 14px; background: var(--rosa);
+  box-shadow: 0 30px 60px oklch(0.3 0.04 140 / .28), 0 0 0 8px oklch(1 0 0 / .4);
   transform: translateY(calc(var(--p, 0) * -18%));
 }
-.mano { position: absolute; left: 50%; bottom: 16%; translate: -50% 0; font: italic 400 clamp(1.1rem, 2vw, 1.7rem) var(--f-display); white-space: nowrap; rotate: -5deg; }
+/* la foto in bianco e nero diventa calda come l'intonaco */
+.casa-arco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: sepia(.6) saturate(1.5) hue-rotate(-8deg) contrast(1.06) brightness(1.04) !important; }
+.casa-arco::before { content: ""; position: absolute; z-index: 2; top: 9%; right: 14%; width: 24%; aspect-ratio: 1; border-radius: 50%; background: var(--sole); opacity: .92; box-shadow: 0 0 40px oklch(0.9 0.12 90 / .6); }
+.casa-arco::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 50%, oklch(0.22 0.04 40 / .78)); }
+.mano { position: absolute; z-index: 3; left: 50%; bottom: 9%; translate: -50% 0; margin: 0; color: var(--crema); font: italic 400 clamp(1.1rem, 2vw, 1.7rem) var(--f-display); white-space: nowrap; rotate: -5deg; text-shadow: 0 2px 14px oklch(0.15 0.02 40 / .5); }
 .casa-testo p { font-size: 1.08rem; }
 .link-freccia { font-weight: 600; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 2px; display: inline-block; margin-top: .5rem; }
 @media (max-width: 860px) { .casa { grid-template-columns: 1fr; } .casa > .numero { position: static; } }
