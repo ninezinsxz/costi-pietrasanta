@@ -1,5 +1,5 @@
 // Service worker: sito e app funzionano anche senza rete (orari, cucina, indirizzo).
-const VERSIONE = "costi-v3";
+const VERSIONE = "costi-v4";
 const FILE = [
   "./", "./index.html", "./crediti.html", "./assets/css/site.css", "./assets/js/site.js", "./assets/js/costi.js", "./assets/js/prenota.js", "./assets/js/luce.js", "./assets/vendor/lenis.mjs",
   "./assets/img/icona.svg", "./assets/img/icona-192.png", "./manifest.webmanifest",

@@ -139,6 +139,7 @@ const parallassi = [
 let tick = false, scrollHero = 0;
 function suScroll() {
   aggiornaNav();
+  aggiornaTinta();
   if (pieno()) {
     const r = mappa.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .7 + r.height * .3)));
@@ -183,9 +184,13 @@ document.addEventListener("click", (e) => {
 });
 
 /* ---- colore del fondo per capitolo ---- */
-const tinte = document.querySelectorAll("[data-tinta]");
-const ioTinta = new IntersectionObserver((voci) => voci.forEach((v) => { if (v.isIntersecting) root.dataset.tinta = v.target.dataset.tinta; }), { rootMargin: "-50% 0px -50% 0px" });
-tinte.forEach((s) => ioTinta.observe(s));
+const tinte = [...document.querySelectorAll("[data-tinta]")];
+// vale l'ultimo capitolo colorato che ha passato la metà dello schermo (anche dopo un salto con l'ancora)
+function aggiornaTinta() {
+  let t = null;
+  for (const s of tinte) if (s.getBoundingClientRect().top <= innerHeight / 2) t = s.dataset.tinta;
+  if (t) { if (root.dataset.tinta !== t) root.dataset.tinta = t; } else delete root.dataset.tinta;
+}
 
 /* ---- sipario + entrata della piazza ---- */
 document.querySelectorAll(".disegna").forEach((p) => p.setAttribute("pathLength", "1"));
