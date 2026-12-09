@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Costì — l'app</title>
   <meta name="description" content="L'app di Costì, Pietrasanta: orari di stasera, prenotazione su WhatsApp, la cucina e come arrivare. Funziona anche offline.">
-  <meta name="theme-color" content="#f3ebe0">
+  <meta name="theme-color" content="#1f1a17">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,6 +14,8 @@
   <link rel="icon" href="../assets/img/icona.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/img/icona-192.png">
   <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:title" content="Costì — l'app">
+  <meta property="og:image" content="../assets/img/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,50..100;1,9..144,300..600,100&family=Figtree:wght@400;500;600&display=swap">
@@ -31,6 +33,7 @@
     <!-- STASERA -->
     <section class="schermo" id="stasera" data-nome-it="Stasera" data-nome-en="Tonight" aria-labelledby="t-stasera">
       <div class="scheda-stato" data-stato>
+        <img class="scheda-foto" src="../assets/foto/hero-800.jpg" width="800" height="488" alt="" aria-hidden="true">
         <p class="occhiello" id="t-stasera" data-en="Tonight at Costì">Stasera da Costì</p>
         <p class="stato-grande" data-stato-testo>…</p>
       </div>
@@ -70,11 +73,18 @@
     <!-- CUCINA -->
     <section class="schermo" id="cucina" data-nome-it="Cucina" data-nome-en="Kitchen" hidden aria-labelledby="h-cucina">
       <h2 id="h-cucina" class="titolo-schermo" data-en="From the land and the sea">Dalla terra e dal mare</h2>
+      <ul class="app-piatti" aria-label="Alcuni piatti">
+        <li><img src="../assets/foto/tordelli-800.jpg" width="800" height="706" loading="lazy" alt="Tortelli con ragù."><span>Tordelli versiliesi</span></li>
+        <li><img src="../assets/foto/zuppa-800.jpg" width="800" height="600" loading="lazy" alt="Zuppa di pesce."><span>Zuppa di mare</span></li>
+        <li><img src="../assets/foto/trippa-800.jpg" width="800" height="600" loading="lazy" alt="Trippa alla fiorentina."><span data-en="Tripe salad">Insalata di trippa</span></li>
+        <li><img src="../assets/foto/cantucci-800.jpg" width="800" height="521" loading="lazy" alt="Cantucci alle mandorle."><span>Cantucci</span></li>
+      </ul>
+      <p class="credito" data-en="Illustrative photos (Wikimedia Commons).">Foto illustrative (Wikimedia Commons).</p>
       <div class="carta carta--app">
         <div class="carta-col"><h3><span data-en="From the land">Dalla terra</span></h3><ul data-piatti="terra"></ul></div>
         <div class="carta-col"><h3><span data-en="From the sea">Dal mare</span></h3><ul data-piatti="mare"></ul></div>
         <div class="carta-col"><h3><span data-en="To finish & to pour">Per finire & cantina</span></h3><ul data-piatti="fine"></ul>
-          <p class="cantina" data-en="Tuscan and French wines, and Champagne.">Vini toscani e francesi, e Champagne.</p></div>
+          <p class="cantina-nota" data-en="Tuscan and French wines, and Champagne.">Vini toscani e francesi, e Champagne.</p></div>
       </div>
       <p class="nota" data-en="The menu follows the season. Full menu and prices at the table.">Il menù segue la stagione. Carta completa e prezzi in sala.</p>
     </section>

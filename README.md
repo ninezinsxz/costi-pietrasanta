@@ -37,7 +37,7 @@ la storia di Marco e Alessandra e il voto Google (4,6 · 19 recensioni).
 
 ## Da fornire / confermare
 
-1. **Foto vere** del locale, della piazzetta e dei piatti (oggi ci sono illustrazioni disegnate, volutamente senza foto finte).
+1. **Foto vere** del locale, della piazzetta e dei piatti. Oggi il sito usa foto illustrative di Pietrasanta e della cucina toscana da Wikimedia Commons (licenze libere, crediti in `crediti.html`): basta sostituire i file in `assets/foto/` mantenendo gli stessi nomi.
 2. **Numero WhatsApp** per le prenotazioni: è stato usato `+39 353 200 5105`, lo stesso del telefono.
 3. **Ultimo orario di prenotazione** (oggi il modulo propone 19:30–21:30) e numero massimo di persone (oggi 12).
 4. **Carta completa con prezzi**, se volete pubblicarla (oggi: "carta completa e prezzi in sala").

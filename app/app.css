@@ -18,14 +18,25 @@
 @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .schermo { animation: none; } }
 
-/* scheda stato — la "parete" pastello */
+/* scheda stato — un arco con la piazza dentro */
 .scheda-stato {
-  border-radius: 999px 999px 24px 24px; padding: 4.5rem 1.5rem 1.8rem; margin-bottom: 1.2rem; text-align: left;
-  background: radial-gradient(circle at 78% 24%, color-mix(in oklab, var(--sole) 80%, transparent) 0 11%, transparent 12%), var(--rosa);
+  position: relative; isolation: isolate; overflow: hidden; color: #fff;
+  border-radius: 999px 999px 24px 24px; padding: 9rem 1.5rem 1.8rem; margin-bottom: 1.2rem; text-align: left;
+  background: var(--inchiostro);
 }
-.scheda-stato[data-aperto="true"] { background: radial-gradient(circle at 78% 24%, color-mix(in oklab, var(--sole) 90%, transparent) 0 13%, transparent 14%), var(--salvia); }
-.stato-grande { font: 400 clamp(2rem, 9vw, 2.7rem)/1.02 var(--f-display); font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -.02em; margin: 0; }
-.scheda-stato .occhiello { color: var(--inchiostro); opacity: .8; }
+.scheda-foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04) sepia(.08); }
+.scheda-stato::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, oklch(0.14 0.02 40 / .85) 85%); }
+.stato-grande { font: 350 clamp(2rem, 9vw, 2.7rem)/1.02 var(--f-display); font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -.02em; margin: 0; }
+.scheda-stato .occhiello { color: var(--rosa); }
+.scheda-stato[data-aperto="true"] .occhiello::before { content: "● "; color: #7ed37a; }
+
+/* piatti con foto */
+.app-piatti { list-style: none; margin: 0 0 .4rem; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+.app-piatti li { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--intonaco-2); }
+.app-piatti li:nth-child(2), .app-piatti li:nth-child(3) { aspect-ratio: 4 / 4.2; }
+.app-piatti img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04) sepia(.08); }
+.app-piatti span { position: absolute; inset: auto 0 0; padding: 2rem .8rem .7rem; color: #fff; font: italic 400 1.1rem/1.1 var(--f-display); background: linear-gradient(transparent, oklch(0.14 0.02 40 / .8)); }
+.carta--app { margin: 1rem 0 !important; }
 
 .azioni-rapide { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: 1rem 0 1.6rem; }
 .azioni-rapide > :first-child { grid-column: 1 / -1; padding-block: 1.05rem; font-size: 1rem; }
